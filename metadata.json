@@ -1,0 +1,6 @@
+{
+  "name": "Examen Técnico de Termotanques Solares",
+  "description": "Aplicación de Examen Técnico Final sobre Termotanques Solares Atmosféricos (CIC II 2026), con registro de alumnos, control por DNI, temporizador, explicación técnica de respuestas y reporte automático por Email/WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
