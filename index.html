@@ -1,16 +1,790 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Examen técnico final Termotanques Solares Atmosféricos - CIC II CICLO 2026</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-gradient-to-br from-slate-100 to-slate-200 min-h-screen text-slate-800 font-sans antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Técnica Oficial - Termotanque Solar Atmosférico</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div id="app" class="min-h-screen flex flex-col justify-between py-6 px-4 sm:px-6"></div>
 
+  <script>
+    // Banco Maestro Oficial de Preguntas (100% Manual Oficial)
+    const MASTER_QUESTIONS = [
+      {
+        id: 1,
+        q: "¿cómo logra el termotanque solar calentar el agua a través de los tubos colectores de vacío?",
+        options: [
+          "Por el efecto invernadero: el tubo exterior transparente y el interior con recubrimiento de nitrato de aluminio atrapan el calor, y el vacío entre ambos reduce en más del 95% las pérdidas de calor.",
+          "Mediante una resistencia eléctrica que permanece encendida continuamente.",
+          "A través de una bomba recirculadora externa que inyecta calor por fricción.",
+          "Mediante una cámara de aire simple conectada al caño de venteo."
+        ],
+        correct: 0,
+        explanation: "Texto textual del 'Básicamente por el efecto invernadero... Los tubos colectores están compuestos por 2 tubos de vidrio templado (borosilicato) concéntricos... El tubo exterior es transparente y el interior tiene un recubrimiento de nitrato de aluminio que actúa como cuerpo opaco absorbiendo el calor captado del sol. En su fabricación, al espacio entre ambos se le extrajo el aire provocando un vacio, que reduce en más del 95 % las pérdidas de calor'."
+      },
+      {
+        id: 2,
+        q: "¿cómo se desplaza y acumula el agua en el tanque en un sistema por termosifón?",
+        options: [
+          "Requiere obligatoriamente de una bomba eléctrica o componente mecánico.",
+          "Por la presión del viento que empuja el agua a través del venteo.",
+          "Por convección natural, producto del cambio de densidad o peso específico del agua al calentarse (el agua caliente disminuye su peso y sube al tanque, mientras la fría desciende al colector).",
+          "Por la succión ejercida por el ánodo de magnesio ubicado en el centro."
+        ],
+        correct: 2,
+        explanation: "Texto del 'El agua se desplaza del colector sin necesidad de bombas, componentes eléctricos o mecánicos. En este sistema, también llamado por termosifón, el desplazamiento del agua entre el colector y el tanque acumulador es por convección natural, producto del cambio de densidad o peso especifico del agua al calentarse...'"
+      },
+      {
+        id: 3,
+        q: "Ante la ausencia de sol durante la noche, ¿cuál es la pérdida de temperatura del agua en el tanque acumulador ?",
+        options: [
+          "El equipo pierde todo su calor si no tiene apoyo eléctrico.",
+          "Pérdidas de 15 a 20 grados cada 12 horas.",
+          "Menos de 1 grado cada 48 horas.",
+          "Pérdidas de 3 a 6 grados cada 24 horas, gracias a la capa de espuma de poliuretano expandido."
+        ],
+        correct: 3,
+        explanation: "Texto del 'El tanque acumulador está aislado con una capa de espuma de poliuretano expandido, las pérdidas de temperatura ante la ausencia de sol son de 3-6 grados cada 24 hs'."
+      },
+      {
+        id: 4,
+        q: "¿cuál es la orientación e inclinación adecuada del equipo en el territorio argentino?",
+        options: [
+          "Mirando al Sur geográfico con inclinación de 15°.",
+          "Mirando al Norte geográfico (desviaciones de hasta 20° al Este u Oeste no modifican sustancialmente el rendimiento) y con una inclinación de 45°.",
+          "Mirando estrictamente al Este con inclinación de 90°.",
+          "Mirando al Oeste con inclinación horizontal de 0°."
+        ],
+        correct: 1,
+        explanation: "Texto del 'Deberá instalarse en un lugar soleado, siempre mirando al norte geográfico; desviaciones de hasta 20 ª al Este u Oeste no modifican sustancialmente su rendimiento... La inclinación del colector del termotanque es de 45º, adecuada para gran parte del territorio argentino...'"
+      },
+      {
+        id: 5,
+        q: "A los efectos de aprovechar el rendimiento al máximo, ¿en qué horario no debe haber sombras sobre el colector durante los días más cortos del año (Junio-Julio)?",
+        options: [
+          "Entre las 9 y las 15 horas.",
+          "Entre las 6 y las 9 horas.",
+          "Entre las 16 y las 20 horas.",
+          "Únicamente a las 12:00 del mediodía."
+        ],
+        correct: 0,
+        explanation: "Texto del '...es importante a los efectos de aprovechar su rendimiento al máximo, no tener sombras sobre el colector entre las 9 y las 15 horas durante los días más cortos del año. – Meses de Junio-Julio'."
+      },
+      {
+        id: 6,
+        q: "Para evitar sombras en invierno, ¿cuál es la separación mínima necesaria entre el equipo solar y un obstáculo (pared, tapial, árbol, etc.) ?",
+        options: [
+          "Igual a la mitad de la altura del obstáculo.",
+          "Exactamente 50 cm sin importar la altura del tapial.",
+          "Diez metros de distancia fija.",
+          "Equivalente al doble de la altura del obstáculo (ejemplo: si hay un tapial de 1 metro al este, alejar el equipo 2 metros hacia el oeste)."
+        ],
+        correct: 3,
+        explanation: "Texto del 'la separación entre el equipo solar y el obstáculo debe ser equivalente al doble de la altura del obstáculo. Esto aplica para toda obstrucción que se encuentre al frente (norte) o a los laterales del equipo (este y oeste). Ejemplo: si hay un tapial de 1 metro de altura al este, el equipo debe quedar alejado 2 metros hacia el Oeste del tapial'."
+      },
+      {
+        id: 7,
+        q: "¿Qué resistencia al viento y al impacto de granizo tienen el equipo y los tubos ?",
+        options: [
+          "Vientos de hasta 40 km/h y granizo de 5 mm.",
+          "Vientos de hasta 300 km/h y cualquier tipo de impacto.",
+          "El equipo resiste vientos de hasta 120 km/h y los tubos resisten granizos de hasta 25 mm de diámetro.",
+          "No resiste ningún viento superior a 30 km/h sin romperse."
+        ],
+        correct: 2,
+        explanation: "Texto del 'El equipo, instalado y fijado correctamente a la superficie, resiste vientos de hasta 120km/h. Los tubos de vidrio resisten granizos de hasta 25 mm de diámetro'."
+      },
+      {
+        id: 8,
+        q: "¿Por qué NO se debe cargar el tanque con agua si el equipo estuvo expuesto al sol por más de media hora?",
+        options: [
+          "Porque el agua fría puede romper los tubos por el cambio drástico de temperatura (choque térmico) y deformar el tanque interno.",
+          "Porque el agua se calienta demasiado rápido para el consumo.",
+          "Porque se bloquea automáticamente el ánodo de magnesio.",
+          "Porque se activa la alarma del controlador electrónico."
+        ],
+        correct: 0,
+        explanation: "Texto  en mayúsculas destacadas: 'NO CARGUE EL TANQUE CON AGUA SI EL EQUIPO ESTUVO EXPUESTO AL SOL POR MAS DE MEDIA HORA, YA QUE EL AGUA FRIA PUEDE ROMPER LOS TUBOS POR EL CAMBIO DRASTICO DE TEMPERATURA Y DEFORMAR EL TANQUE INTERNO DEL EQUIPO. Espere hasta al anochecer para cargarlo de agua'."
+      },
+      {
+        id: 9,
+        q: "Antes de colocar cada tubo colector, ¿cómo se deben lubricar los extremos y qué lubricantes están prohibidos?",
+        options: [
+          "Se debe usar grasa pesada de litio o aceite quemado de motor.",
+          "Se deben colocar completamente secos sin ningún tipo de líquido.",
+          "Sumergir el extremo abierto unos 30 cm en una solución espesa de agua con detergente (50% agua y 50% detergente). NO usar aceites o lubricantes no solubles en agua.",
+          "Se debe utilizar pegamento de silicona neutra o sellador de poliuretano."
+        ],
+        correct: 2,
+        explanation: "Texto del '1. Sumergir el extremo abierto unos 30 cm. en una solución espesa de agua con detergente (50 % de agua y 50 % de detergente)... NO use aceites o lubricantes NO solubles en agua'."
+      },
+      {
+        id: 10,
+        q: "¿cómo se detecta si un tubo de vacío perdió el vacío por una fisura o golpe?",
+        options: [
+          "El tubo se torna completamente de color azul oscuro.",
+          "El tubo comienza a vibrar y hacer ruido con el sol.",
+          "El agua sale con espuma por las canillas.",
+          "La capa plateada en el extremo inferior del tubo se vuelve blanca - como una nube - y debe reemplazarse."
+        ],
+        correct: 3,
+        explanation: "Texto del 'Cuando la capa plateada en este extremo del tubo se vuelve blanca - como una nube- indica que el mismo ha perdido el vacio por una fisura debida a un golpe, en este caso este tubo debe reemplazarse'."
+      },
+      {
+        id: 11,
+        q: "¿Cuál es la función del ánodo de magnesio provisto con el equipo según la Ficha Técnica ?",
+        options: [
+          "Calentar el agua en días muy lluviosos.",
+          "Retrasa y previene las incrustaciones o el ataque de aguas duras o salitrosas en los elementos más vulnerables dentro del acumulador solar (resistencia eléctrica, sensores, soldaduras).",
+          "Medir el nivel de agua para enviarlo al tablero digital.",
+          "Evitar que los tubos giren con el viento."
+        ],
+        correct: 1,
+        explanation: "Texto  (Ficha Técnica): 'Ánodo De Magnesio: Retrasa y previene las incrustaciones o el ataque de aguas duras o salitrosas en los elementos más vulnerables dentro del acumulador solar (resistencia eléctrica, sensores, soldaduras)'."
+      },
+      {
+        id: 12,
+        q: "¿A qué presiones debe funcionar el equipo para evitar pérdidas y cuál es la altura máxima de columna de agua admisible sobre el tanque sin accesorios reguladores?",
+        options: [
+          "Presiones menores a 0.5 Kg/cm² (no se deben superar los 5 metros por encima del tanque del calefón; 1 m de columna de agua = 0.1 Kg/cm²).",
+          "Presiones mayores a 5 kg/cm² (50 metros de columna de agua).",
+          "Cualquier presión de bomba presurizadora sin límite.",
+          "Presión cero absoluta únicamente."
+        ],
+        correct: 0,
+        explanation: "Texto  (Generales): 'Para evitar pérdidas el equipo debe funcionar a presiones menores a 0.5 Kg/cm2, (considere que 1 m de columna de agua son 0,1Kg/cm2, es decir no se deben superar los 5 metros por encima del tanque del calefón). Si la presión fuese mayor, colocar el tanque de regulación de presión... o un tanque de agua fría auxiliar'."
+      },
+      {
+        id: 13,
+        q: "En una instalación de alimentación directa desde depósito de agua elevado, ¿qué función cumple el caño de venteo y qué altura debe tener?",
+        options: [
+          "Debe estar sellado con un tapón hermético para no perder calor.",
+          "Debe medir exactamente 10 cm y colocarse hacia abajo.",
+          "Actúa como corte automático de llenado e igualador de presiones, debiendo extenderse a una altura ligeramente superior a la del depósito de agua.",
+          "Se debe conectar directamente al desagüe pluvial."
+        ],
+        correct: 2,
+        explanation: "Texto del 'El venteo cumple la función de: Corte automático de llenado del equipo sin elementos mecánicos, pues iguala las presiones dentro del acumulador solar con las del depósito de agua, para este fin el venteo deberá extenderse a una altura ligeramente superior a la del depósito de agua. Actuar como alivio del incremento de presión...'"
+      },
+      {
+        id: 14,
+        q: "¿cuál es la función del Tanque Flotante (asistente) y del Tanque Regulador de Presión?",
+        options: [
+          "Aumentar la presión de agua caliente en la ducha.",
+          "Permitir alimentar el equipo desde un tanque elevado, agua de red o bomba hidroneumática/presurizadora, cortando o regulando la presión para no dañar el acumulador.",
+          "Almacenar agua caliente adicional para la noche.",
+          "Mezclar el agua caliente con agua fría a 50 °C a la salida del termotanque."
+        ],
+        correct: 1,
+        explanation: "Texto del 'Tanque Flotante: Cuenta con un flotante mecánico que corta el paso de agua de alimentación cuando el acumulador solar está lleno. Permite alimentar el equipo desde un tanque elevado, agua de red o desde bomba hidroneumática o presurizadora. Tanque Regulador De Presión: Flotante con corte automático de carga lenta...'"
+      },
+      {
+        id: 15,
+        q: "¿Dónde se instala la Válvula Mezcladora Termostática Regulable y a qué temperatura se recomienda graduarla?",
+        options: [
+          "Se instala en el caño de venteo y se gradúa a 90 °C.",
+          "Se instala en la entrada del tanque asistente y se gradúa a 20 °C.",
+          "Se instala adentro de los tubos de vacío y no se puede regular.",
+          "Se instala a la salida de agua caliente del equipo solar en combinación con agua fría para evitar quemaduras y se recomienda graduar en 50 °C."
+        ],
+        correct: 3,
+        explanation: "Texto del 'Válvula Mezcladora Termostática Regulable: Permite alimentar la instalación de agua caliente a una temperatura uniforme, se instala la salida de agua caliente del equipo solar en combinación con la alimentación de agua fría. Evita escaldaduras... Por lo general estas válvulas permiten graduar la mezcla de 40 a 65 grados. Se recomienda graduar en 50 °C'."
+      },
+      {
+        id: 16,
+        q: "Cuando se instala un controlador electrónico con sensor y válvula solenoide, ¿qué indicación IMPORTANTE se debe cumplir sobre los caños pescadores?",
+        options: [
+          "Se deben retirar los 2 caños pescadores removibles que trae el equipo.",
+          "Deben soldarse al fondo del tanque acumulador.",
+          "Deben dejarse puestos obligatoriamente para que funcione la solenoide.",
+          "Deben colocarse dentro del caño de venteo."
+        ],
+        correct: 0,
+        explanation: "Texto  en mayúsculas destacadas: 'Importante: CUANDO SE UTILIZA EL CONTROLADOR ELECTRONICO SE DEBEN RETIRAR LOS 2 CAÑOS PESCADORES REMOVIBLES QUE TRAE EL EQUIPO'."
+      },
+      {
+        id: 17,
+        q: "Para la instalación de la resistencia eléctrica con termostato, ¿qué materiales y protecciones eléctricas se exigen técnicamente?",
+        options: [
+          "Cable unipolar de 1 mm² y llave de luz común.",
+          "Cable tripolar tipo taller (según norma IRAM-NM 247) de 2,5 mm², llave térmica de 10 A, disyuntor de 16 A / 30 mA y descarga a tierra fijada a la estructura.",
+          "Cable paralelo de velador sin llave térmica ni disyuntor.",
+          "Conexión directa sin fusible a la red de 380V trifásica."
+        ],
+        correct: 1,
+        explanation: "Texto del 'Materiales a utilizar: Cable tripolar tipo taller (según norma IRAM-MN 247) de 2,5mm2 de sección, certificado para condiciones de intemperie... Debe colocar una llave térmica o Interruptor termo-magnético de 10 A. El disyuntor es un elemento necesario de uso obligatorio... debe ser de uso domiciliario de 16 A y una sensibilidad máxima de 30mA... Conecte los cables y la descarga a tierra... fíjelo a un bulón con tuerca de la estructura'."
+      },
+      {
+        id: 18,
+        q: "Antes de activar la resistencia eléctrica, ¿qué verificación de nivel de agua se exige obligatoriamente?",
+        options: [
+          "Que el equipo esté completamente vacío.",
+          "Que el tanque tenga un máximo del 10% de agua.",
+          "Cerciorarse que el equipo cuente con más del 80% de su capacidad de agua acumulada para que la resistencia quede inmersa totalmente en el agua.",
+          "No requiere tener agua para la prueba inicial."
+        ],
+        correct: 2,
+        explanation: "Texto del 'ATENCION: antes de activar la resistencia eléctrica cerciórese que el equipo cuente con más del 80 % de su capacidad de agua acumulada para que la resistencia quede inmersa totalmente en el agua, caso contrario la resistencia se dañara y deberá reemplazarla'."
+      },
+      {
+        id: 19,
+        q: "En una integración en serie con un calefón a gas o eléctrico, ¿cómo operan las válvulas ?",
+        options: [
+          "La Válvula 1 y la Válvula 2 deben estar siempre cerradas.",
+          "El calefón debe estar al máximo las 24 horas del día.",
+          "Se debe anular la salida de agua caliente del termotanque solar.",
+          "La Válvula 1 (by-pass original) permanece siempre cerrada y la Válvula 2 (paso solar) siempre abierta; el calefón permanece apagado y el equipo solar abastece directamente o actúa como economizador."
+        ],
+        correct: 3,
+        explanation: "Texto del 'La Válvula 1 permanece siempre cerrada, anula la instalación original y solo se habilita si el termotanque solar sale de servicio. La Válvula 2 siempre permanece abierta... En condiciones climáticas normales, el calefón estará APAGADO, y la provisión de agua caliente será 100 % directa del solar, si la radiación solar fuese insuficiente... el equipo solar trabaja como ECONOMIZADOR del calefón'."
+      },
+      {
+        id: 20,
+        q: "En la sección de MANTENIMIENTO, ¿qué tareas se deben realizar una vez al año?",
+        options: [
+          "Pintar los tubos con pintura negra y cambiar los bulones.",
+          "Drenar el acumulador descalzando la cañería desde la unión doble para enjuagar sedimentos, retirar los tubos y lavar su interior con solución jabonosa.",
+          "Cambiar el tanque acumulador completo y la estructura soporte.",
+          "Rellenar los tubos de vacío con gas refrigerante."
+        ],
+        correct: 1,
+        explanation: "Texto  (Mantenimiento): '2. Una vez al año se debe: drenar el acumulador, esto se hace cerrando las válvulas de ingreso de agua y descalzando la cañería de salida desde la unión doble... enjuagando varias veces para desplazar posibles sedimentos depositados en la base... retirar los tubos y lavar su interior con solución jabonosa, pudiendo utilizar agua a presión (hidrolavadora)...'."
+      }
+    ];
+
+    const INSTRUCTOR_EMAIL = 'solucionessustentables2000@gmail.com';
+    const SECONDS_PER_QUESTION = 120;
+
+    // Estado Global
+    let state = {
+      view: 'login', // 'login', 'quiz', 'completed', 'blocked'
+      studentName: '',
+      studentDni: '',
+      examVariantCode: '',
+      examStartTime: '',
+      examEndTime: '',
+      examDate: '',
+      questions: [],
+      currentIndex: 0,
+      selectedOption: null,
+      showExplanation: false,
+      timeLeft: SECONDS_PER_QUESTION,
+      userAnswers: [],
+      timerInterval: null,
+      isAdmin: false
+    };
+
+    // Verificar si ingresa como admin
+    const urlParams = new URLSearchParams(window.location.search);
+    state.isAdmin = urlParams.get('admin') === 'true' || urlParams.get('reset') === 'true' || urlParams.get('profesor') === 'true';
+
+    function init() {
+      // Verificar si el dispositivo ya rindió
+      const hasCompleted = localStorage.getItem('solar_exam_device_completed_v1');
+      if (hasCompleted) {
+        state.view = 'blocked';
+      }
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      
+      let content = `
+        <header class="w-full max-w-2xl mx-auto mb-6 text-center">
+          <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 px-3.5 py-1.5 rounded-full text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Evaluación Técnica Oficial
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Termotanques Solares Atmosféricos
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Instalación, Conexión Hidráulica y Mantenimiento
+          </p>
+        </header>
+      `;
+
+      if (state.view === 'login') {
+        content += renderLogin();
+      } else if (state.view === 'blocked') {
+        content += renderBlocked();
+      } else if (state.view === 'quiz') {
+        content += renderQuiz();
+      } else if (state.view === 'completed') {
+        content += renderCompleted();
+      }
+
+      content += `
+        <footer class="mt-8 text-center text-xs text-slate-400 pb-2">
+          <p>© Cátedra de Instalaciones Solares Térmicas • Rederar</p>
+        </footer>
+      `;
+
+      app.innerHTML = content;
+    }
+
+    function renderBlocked() {
+      return `
+        <div class="w-full max-w-lg mx-auto bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200 text-center">
+          <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-800 mb-2">Examen Ya Completado</h2>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Este DNI o dispositivo ya ha finalizado y registrado oficialmente su examen. 
+            Por normas de la cátedra, <strong>cada alumno tiene derecho a un único intento oficial</strong>.
+          </p>
+          <p class="text-xs text-slate-500 mb-6">
+            Si tuviste algún inconveniente técnico de fuerza mayor, comunícate con el profesor para solicitar autorización.
+          </p>
+          ${state.isAdmin ? `
+            <button onclick="adminReset()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 border border-slate-700">
+              <span>🔑 [Profesor] Desbloquear Dispositivo</span>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderLogin() {
+      return `
+        <div class="w-full max-w-lg mx-auto bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
+          <div class="mb-6 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-bold text-slate-800">Identificación del Alumno</h2>
+            <p class="text-xs text-slate-500 mt-1">Ingrese sus datos completos para habilitar su examen individualizado.</p>
+          </div>
+
+          <form onsubmit="handleStartExam(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nombre y Apellido Completo</label>
+              <input type="text" id="inputName" required placeholder="Ej: Juan Pérez" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none text-slate-900" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">DNI / Documento de Identidad</label>
+              <input type="text" id="inputDni" required placeholder="Ej: 38450123" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none text-slate-900" />
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 space-y-1.5">
+              <p class="font-bold flex items-center gap-1.5">
+                <span>⚠️</span> Pautas Oficiales de Evaluación:
+              </p>
+              <ul class="list-disc list-inside space-y-1 pl-1 text-amber-800 text-[11px]">
+                <li><strong>10 Preguntas Aleatorias</strong> asignadas por sistema.</li>
+                <li><strong>2 Minutos</strong> por pregunta con avance automático.</li>
+                <li><strong>Único intento oficial</strong> por dispositivo y DNI.</li>
+                <li>Se aprueba con el <strong>70% (7 aciertos)</strong>.</li>
+              </ul>
+            </div>
+
+            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-bold py-3.5 px-4 rounded-xl transition-all shadow-md text-sm flex items-center justify-center gap-2 cursor-pointer mt-4">
+              <span>Iniciar Examen Oficial</span>
+              <span>➔</span>
+            </button>
+          </form>
+
+          ${state.isAdmin ? `
+            <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+              <button onclick="adminReset()" class="text-[11px] text-slate-500 hover:text-slate-700 font-medium">
+                🔑 [Profesor] Limpiar registros de prueba
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = state.questions[state.currentIndex];
+      const progressPercent = Math.round(((state.currentIndex + 1) / 10) * 100);
+      const timerPercent = Math.max(0, Math.min(100, (state.timeLeft / SECONDS_PER_QUESTION) * 100));
+
+      const isWarning = state.timeLeft <= 30;
+      const isDanger = state.timeLeft <= 10;
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      return `
+        <div class="w-full max-w-2xl mx-auto space-y-4">
+          <!-- Barra superior de estado -->
+          <div class="bg-slate-800/90 backdrop-blur border border-slate-700/60 rounded-xl p-3.5 flex items-center justify-between shadow-lg">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Alumno Evaluado</div>
+              <div class="text-xs font-bold text-white">${state.studentName} <span class="text-slate-400 font-normal">(${state.studentDni})</span></div>
+            </div>
+
+            <!-- Temporizador -->
+            <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-1.5 rounded-lg border ${isDanger ? 'border-red-500/60 text-red-400' : isWarning ? 'border-amber-500/60 text-amber-400' : 'border-slate-700 text-slate-200'}">
+              <span class="text-xs">⏱️</span>
+              <span class="font-mono font-bold text-sm">${state.timeLeft}s</span>
+            </div>
+
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Variante</div>
+              <div class="text-xs font-mono font-bold text-amber-400">${state.examVariantCode}</div>
+            </div>
+          </div>
+
+          <!-- Barra de Progreso General -->
+          <div class="bg-slate-800/80 rounded-xl p-3 border border-slate-700/50">
+            <div class="flex justify-between items-center text-xs text-slate-300 font-semibold mb-1.5">
+              <span>Pregunta ${state.currentIndex + 1} de 10</span>
+              <span class="text-amber-400 font-bold">${progressPercent}%</span>
+            </div>
+            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-amber-500 to-amber-400 h-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Pregunta -->
+          <div class="bg-white text-slate-900 rounded-2xl p-5 sm:p-7 shadow-xl border border-slate-200">
+            <div class="inline-block bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-md mb-3">
+              PREGUNTA N° ${state.currentIndex + 1}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5">
+              ${q.q}
+            </h3>
+
+            <!-- Opciones -->
+            <div class="space-y-3">
+              ${q.options.map((opt, idx) => {
+                let btnStyle = "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800";
+                let badgeStyle = "bg-slate-200 text-slate-700";
+
+                if (state.showExplanation) {
+                  if (idx === q.correct) {
+                    btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ring-2 ring-emerald-500/20";
+                    badgeStyle = "bg-emerald-600 text-white";
+                  } else if (idx === state.selectedOption) {
+                    btnStyle = "bg-rose-50 border-rose-400 text-rose-950 ring-2 ring-rose-400/20";
+                    badgeStyle = "bg-rose-500 text-white";
+                  } else {
+                    btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                  }
+                } else if (state.selectedOption === idx) {
+                  btnStyle = "bg-amber-50 border-amber-500 text-amber-950 font-semibold";
+                  badgeStyle = "bg-amber-500 text-slate-950";
+                }
+
+                return `
+                  <button
+                    type="button"
+                    ${state.showExplanation ? 'disabled' : ''}
+                    onclick="handleSelectOption(${idx})"
+                    class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 cursor-pointer text-xs sm:text-sm ${btnStyle}"
+                  >
+                    <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+                      ${letters[idx]}
+                    </span>
+                    <span class="flex-1 leading-relaxed">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Explicación Técnica Oficial -->
+            ${state.showExplanation ? `
+              <div class="mt-5 p-4 rounded-xl border ${state.selectedOption === q.correct ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900' : 'bg-rose-50/80 border-rose-200 text-rose-900'}">
+                <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider mb-1.5">
+                  <span>${state.selectedOption === q.correct ? '✅ RESPUESTA CORRECTA' : '❌ RESPUESTA INCORRECTA'}</span>
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed mb-1 font-medium">
+                  <strong>Fundamentación Técnica:</strong> ${q.explanation}
+                </p>
+              </div>
+
+              <div class="mt-5 flex justify-end">
+                <button
+                  type="button"
+                  onclick="handleNextQuestion()"
+                  class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                >
+                  <span>${state.currentIndex < 9 ? 'Siguiente Pregunta ➔' : 'Finalizar y Ver Calificación ➔'}</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompleted() {
+      const correctCount = state.userAnswers.filter(a => a.isCorrect).length;
+      const score = correctCount * 10;
+      const isPassed = correctCount >= 7;
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      return `
+        <div class="w-full max-w-2xl mx-auto space-y-6">
+          <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 text-center">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl ${isPassed ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}">
+              ${isPassed ? '🏆' : '📋'}
+            </div>
+
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 ${isPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${isPassed ? 'EXAMEN APROBADO' : 'EXAMEN DESAPROBADO'}
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+              Calificación Final: ${score} / 100
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mb-6">
+              Aciertos: <strong>${correctCount}</strong> de 10 preguntas (Mínimo de aprobación: 7 aciertos)
+            </p>
+
+            <!-- Ficha Técnica del Alumno -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-xs space-y-1.5 mb-6">
+              <div class="grid grid-cols-2 gap-2">
+                <div><span class="text-slate-500 font-semibold">Alumno:</span> <span class="font-bold text-slate-800">${state.studentName}</span></div>
+                <div><span class="text-slate-500 font-semibold">DNI:</span> <span class="font-bold text-slate-800">${state.studentDni}</span></div>
+                <div><span class="text-slate-500 font-semibold">Fecha:</span> <span class="font-bold text-slate-800">${state.examDate}</span></div>
+                <div><span class="text-slate-500 font-semibold">Código Variante:</span> <span class="font-mono font-bold text-amber-600">${state.examVariantCode}</span></div>
+              </div>
+            </div>
+
+            <!-- Botón Principal: Enviar por Mail al Profesor -->
+            <div class="mb-6">
+              <a
+                href="${getMailtoUrl()}"
+                class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg text-sm flex items-center justify-center gap-3 cursor-pointer text-decoration-none"
+              >
+                <span class="text-lg">📧</span>
+                <span>Enviar Informe Oficial por Mail al Profesor</span>
+              </a>
+              <p class="text-[11px] text-slate-500 mt-2">
+                Destinatario automático: <strong>${INSTRUCTOR_EMAIL}</strong>
+              </p>
+            </div>
+
+            <!-- Desglose de las 10 preguntas -->
+            <div class="text-left border-t border-slate-200 pt-6">
+              <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <span>📋</span> Desglose de Respuestas del Examen
+              </h3>
+
+              <div class="space-y-4">
+                ${state.userAnswers.map((ans, i) => `
+                  <div class="p-4 rounded-xl border text-xs ${ans.isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
+                    <div class="flex items-center justify-between font-bold mb-1">
+                      <span class="text-slate-800">Pregunta N° ${i + 1}</span>
+                      <span class="${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${ans.isCorrect ? '✅ Correcto' : '❌ Incorrecto'}
+                      </span>
+                    </div>
+                    <p class="text-slate-900 font-semibold mb-2">${ans.questionText}</p>
+                    <div class="space-y-1 text-slate-600">
+                      <p><span class="font-semibold text-slate-700">Tu respuesta:</span> ${ans.selectedOptionIndex !== null ? `(${letters[ans.selectedOptionIndex]}) ${ans.options[ans.selectedOptionIndex]}` : 'Sin responder (Tiempo agotado)'}</p>
+                      ${!ans.isCorrect ? `<p class="text-emerald-800 font-semibold"><span class="text-slate-700 font-semibold">Respuesta correcta:</span> (${letters[ans.correctOptionIndex]}) ${ans.options[ans.correctOptionIndex]}</p>` : ''}
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-slate-200/60 text-[11px] text-slate-500">
+                      <strong>Fundamentación Técnica:</strong> ${ans.explanation}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${state.isAdmin ? `
+              <div class="mt-6 pt-4 border-t border-slate-200 flex justify-center">
+                <button onclick="adminReset()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-xl border border-slate-700">
+                  🔑 [Profesor] Reiniciar Examen para Pruebas
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // Funciones de Lógica
+    function shuffleArray(arr) {
+      const result = [...arr];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = result[i];
+        result[i] = result[j];
+        result[j] = temp;
+      }
+      return result;
+    }
+
+    function handleStartExam(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputName').value.trim();
+      const dni = document.getElementById('inputDni').value.trim();
+
+      if (!name || !dni) return;
+
+      // Generar 10 preguntas aleatorias y mezclar opciones de cada una (Fisher-Yates)
+      const shuffledMaster = shuffleArray(MASTER_QUESTIONS);
+      const selected = shuffledMaster.slice(0, 10).map((item) => {
+        const optionsWithMeta = item.options.map((opt, idx) => ({
+          text: opt,
+          isCorrect: idx === item.correct
+        }));
+        const randomizedOptions = shuffleArray(optionsWithMeta);
+        const newCorrectIndex = randomizedOptions.findIndex(opt => opt.isCorrect);
+
+        return {
+          id: item.id,
+          q: item.q,
+          options: randomizedOptions.map(opt => opt.text),
+          correct: newCorrectIndex,
+          explanation: item.explanation
+        };
+      });
+
+      const now = new Date();
+      state.studentName = name;
+      state.studentDni = dni;
+      state.examVariantCode = 'EX-' + Math.floor(100000 + Math.random() * 900000);
+      state.examDate = now.toLocaleDateString('es-AR');
+      state.examStartTime = now.toLocaleTimeString('es-AR');
+      state.questions = selected;
+      state.currentIndex = 0;
+      state.userAnswers = [];
+      state.view = 'quiz';
+
+      startTimer();
+      render();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timeLeft = SECONDS_PER_QUESTION;
+      state.selectedOption = null;
+      state.showExplanation = false;
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeOut();
+        } else {
+          // Actualizar solo el segundero si está en el DOM para suavidad
+          const timerEl = document.querySelector('.font-mono.font-bold.text-sm');
+          if (timerEl) {
+            timerEl.textContent = state.timeLeft + 's';
+          }
+        }
+      }, 1000);
+    }
+
+    function handleSelectOption(index) {
+      if (state.showExplanation) return;
+      clearInterval(state.timerInterval);
+
+      state.selectedOption = index;
+      state.showExplanation = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = index === q.correct;
+
+      state.userAnswers.push({
+        questionId: q.id,
+        questionText: q.q,
+        options: q.options,
+        selectedOptionIndex: index,
+        correctOptionIndex: q.correct,
+        isCorrect: isCorrect,
+        explanation: q.explanation
+      });
+
+      render();
+    }
+
+    function handleTimeOut() {
+      if (state.showExplanation) return;
+      state.selectedOption = null;
+      state.showExplanation = true;
+
+      const q = state.questions[state.currentIndex];
+      state.userAnswers.push({
+        questionId: q.id,
+        questionText: q.q,
+        options: q.options,
+        selectedOptionIndex: null,
+        correctOptionIndex: q.correct,
+        isCorrect: false,
+        explanation: q.explanation
+      });
+
+      render();
+    }
+
+    function handleNextQuestion() {
+      if (state.currentIndex < 9) {
+        state.currentIndex++;
+        startTimer();
+        render();
+      } else {
+        clearInterval(state.timerInterval);
+        state.examEndTime = new Date().toLocaleTimeString('es-AR');
+        state.view = 'completed';
+        localStorage.setItem('solar_exam_device_completed_v1', 'true');
+        render();
+      }
+    }
+
+    function getMailtoUrl() {
+      const correctCount = state.userAnswers.filter(a => a.isCorrect).length;
+      const score = correctCount * 10;
+      const status = correctCount >= 7 ? 'APROBADO' : 'DESAPROBADO';
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let body = `INFORME OFICIAL DE EVALUACIÓN TÉCNICA - TERMOTANQUES SOLARES\n`;
+      body += `------------------------------------------------------------\n`;
+      body += `ALUMNO: ${state.studentName}\n`;
+      body += `DNI: ${state.studentDni}\n`;
+      body += `FECHA: ${state.examDate} | HORA: ${state.examStartTime} a ${state.examEndTime}\n`;
+      body += `CÓDIGO DE VARIANTE: ${state.examVariantCode}\n`;
+      body += `ESTADO FINAL: ${status}\n`;
+      body += `CALIFICACIÓN: ${score}/100 (${correctCount} de 10 aciertos)\n`;
+      body += `------------------------------------------------------------\n\n`;
+      body += `DETALLE DE LAS 10 PREGUNTAS EVALUADAS:\n\n`;
+
+      state.userAnswers.forEach((ans, idx) => {
+        body += `Pregunta ${idx + 1}: ${ans.questionText}\n`;
+        body += `Tu respuesta: ${ans.selectedOptionIndex !== null ? `(${letters[ans.selectedOptionIndex]}) ${ans.options[ans.selectedOptionIndex]}` : 'Sin responder (Tiempo agotado)'}\n`;
+        body += `Respuesta correcta: (${letters[ans.correctOptionIndex]}) ${ans.options[ans.correctOptionIndex]}\n`;
+        body += `Resultado: ${ans.isCorrect ? 'CORRECTO (+10 pts)' : 'INCORRECTO (0 pts)'}\n\n`;
+      });
+
+      body += `------------------------------------------------------------\n`;
+      body += `Generado automáticamente por el Sistema de Exámenes Rederar.`;
+
+      const subject = `Examen Termotanques Solares - ${state.studentName} (DNI: ${state.studentDni}) - Nota: ${score}/100 [${status}]`;
+
+      return `mailto:${INSTRUCTOR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function adminReset() {
+      localStorage.removeItem('solar_exam_device_completed_v1');
+      clearInterval(state.timerInterval);
+      state.view = 'login';
+      state.studentName = '';
+      state.studentDni = '';
+      state.userAnswers = [];
+      state.currentIndex = 0;
+      render();
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
